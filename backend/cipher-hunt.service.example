@@ -1,0 +1,18 @@
+[Unit]
+Description=Cipher Hunt FastAPI (Gunicorn/Uvicorn)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/cipher-hunt/backend
+Environment=PYTHONPATH=/opt/cipher-hunt/backend
+ExecStart=/bin/bash /opt/cipher-hunt/backend/start.sh
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target
+
+
